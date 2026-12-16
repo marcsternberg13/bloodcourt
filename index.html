@@ -72,7 +72,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,5,5,.82);backdrop-filt
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
 .mark{font-family:Cinzel,serif;font-weight:900;letter-spacing:.14em;font-size:18px;text-decoration:none;white-space:nowrap}
 header nav{display:flex;gap:20px;font-size:14px}
-@media(max-width:1020px){header nav a[href="#notice"]{display:none}}
+@media(max-width:1020px){header nav a[href="#notice"],header nav a[href="#world"]{display:none}}
 header nav a{text-decoration:none;color:var(--dim);padding:10px 0}
 header nav a:hover,header nav a:focus-visible{color:var(--ink)}
 @media(max-width:560px){header nav a:not(.go){display:none}}
@@ -85,6 +85,7 @@ header nav .go:hover{background:var(--blood)}
     <nav aria-label="Sections">
       <a href="#film">The film</a>
       <a href="#story">Story</a>
+      <a href="#world">The world</a>
       <a href="#comps">Comparisons</a>
       <a href="#cast">Cast</a>
       <a href="#team">Filmmakers</a>
@@ -282,6 +283,7 @@ header nav .go:hover{background:var(--blood)}
 .why{border-left:2px solid var(--blood);padding-left:clamp(20px,3vw,32px);align-self:start}
 .why .big{font-family:Cinzel,serif;font-weight:700;font-size:clamp(22px,2.4vw,28px);line-height:1.3;margin-bottom:20px;text-wrap:balance}
 .why p{color:var(--dim)}
+.why p+p{margin-top:14px}
 .why .end{color:var(--ink);font-weight:500}
 .sequels{margin-top:34px;font-size:15px;color:var(--dim)}
 .sequels b{color:var(--ink);font-weight:500;font-family:Cinzel,serif}
@@ -290,7 +292,7 @@ header nav .go:hover{background:var(--blood)}
   <div class="wrap">
     <div>
       <div class="label">Story</div>
-      <h2>Something under the courts</h2>
+      <h2>Every family has a tradition.</h2>
       <p>In a wealthy Pacific Northwest town, the Sneer Racquet Club is where the right families play, and where Kracell has spent her whole life on court. When her boyfriend Bobby is taken from his bedroom in the night, the sheriff’s office looks the other way and the town is content to let a stranger take the blame.</p>
       <p>Children like Bobby have gone missing before, and no one in power says their names. As her eighteenth birthday nears, the club, the family jade and the people who love her start to feel like a trap. Something beneath the courts has been fed for a hundred years. And it has been waiting for her.</p>
     </div>
@@ -299,8 +301,38 @@ header nav .go:hover{background:var(--blood)}
       <div class="label">Why this film</div>
       <p class="big">A supernatural horror film about who gets to live forever, and who pays for it.</p>
       <p>Blood Court uses horror to look at race and class: at the powerful who take from people of color while everyone else looks away, at a sacred tradition stolen and twisted for personal gain, and at the people who could stop it but have stopped trying.</p>
+      <p>At its heart is a Mexica god, stolen centuries ago and put to work keeping a wealthy family young. A sacred rite becomes a beauty treatment. A people’s faith becomes someone else’s inheritance.</p>
+      <p>The film is made with care for the cultures it draws on. Its Indigenous characters are written as full, present-day people, not mystical guides, and a Nahua cultural and language consultant joins the team before the script is locked.</p>
       <p class="end">Giving up is not innocence. It is how the system survives.</p>
     </aside>
+  </div>
+</section>
+
+<!-- ============ THE WORLD ============ -->
+<style>
+.world{padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--line);background:var(--bg)}
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+@media(max-width:980px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+.wcard{margin:0;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column}
+.wcard .im{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
+.wcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.wcard:hover img{transform:scale(1.04)}
+.wcard figcaption{padding:18px 18px 22px}
+.wcard .k{font-size:13px;color:#ff4b55;font-weight:700}
+.wcard h3{font-size:clamp(20px,1.8vw,24px);margin:6px 0 8px}
+.wcard p{color:var(--dim);font-size:15.5px}
+</style>
+<section class="world" id="world">
+  <div class="wrap">
+    <div class="label">The world</div>
+    <h2 class="sec-h">What the members pay for.</h2>
+    <div class="wgrid">
+      <figure class="wcard"><div class="im"><img src="images/sneer_racquet_club_exterior_courts.jpg" alt="The Sneer Racquet Club and its clay courts" loading="lazy" style="object-position:30% 50%"><span class="ca">Concept art</span></div><figcaption><div class="k">Founded 1925</div><h3>The Club</h3><p>The Sneer Racquet Club: clay courts, a waiting list, and members who never seem to get older.</p></figcaption></figure>
+      <figure class="wcard"><div class="im"><img src="images/blood-court_necklace_doty.jpg" alt="A carved jade necklace" loading="lazy"><span class="ca">Concept art</span></div><figcaption><div class="k">For the queen</div><h3>The Necklace</h3><p>Carved jade, worn by one woman at a time. It has never been taken off.</p></figcaption></figure>
+      <figure class="wcard"><div class="im"><img src="images/jade_amber_bracelet_wrist_closeup.jpg" alt="A jade and amber bracelet on a wrist" loading="lazy"><span class="ca">Concept art</span></div><figcaption><div class="k">For the family</div><h3>The Bracelets</h3><p>Given to the family and its leaders. Time is gentler to the people who wear them.</p></figcaption></figure>
+      <figure class="wcard"><div class="im"><img src="images/dungeon_altar_candles_empty.jpg" alt="An empty candlelit altar in a stone chamber" loading="lazy"><span class="ca">Concept art</span></div><figcaption><div class="k">Beneath the courts</div><h3>The God</h3><p>Stolen from Mexico centuries ago, chained in the dark and fed. It chooses its own heirs.</p></figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -335,7 +367,7 @@ header nav .go:hover{background:var(--blood)}
   <div class="wrap">
     <div class="label">Comparisons</div>
     <h2 class="sec-h">Why audiences show up for films like this</h2>
-    <p class="intro">Blood Court sits in a proven lane: <strong>original, idea-driven horror</strong> about family, class and race, made on a modest budget and led by story rather than stars. These six films show how far that kind of horror can travel.</p>
+    <p class="intro">Blood Court sits in a proven lane: <strong>original, idea-driven horror</strong> about family, class and race, made on a modest budget and led by story rather than stars. These six films show how far that kind of horror can travel, with a debt to <em>Carrie</em>.</p>
     <div class="clist" id="clist"></div>
     <div class="takeaways">
       <div><b>Original ideas travel</b><p>None of the six is a remake or a franchise entry. Each launched on a fresh premise, and audiences came for the idea.</p></div>
@@ -360,7 +392,8 @@ header nav .go:hover{background:var(--blood)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 .cards div{background:var(--bg);padding:24px 22px;display:grid;gap:6px;align-content:start}
 .cards b{font-family:Cinzel,serif;font-weight:700;font-size:clamp(19px,1.8vw,22px);line-height:1.2}
-.cards span{color:var(--dim);font-size:14.5px}
+.cards span{color:#ff4b55;font-size:14px;font-weight:700}
+.cards p{color:var(--dim);font-size:15px;margin-top:6px}
 @media(max-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards div{padding:18px 14px}}
 .more{margin-top:18px;color:var(--dim);font-size:14.5px}
 </style>
@@ -369,12 +402,12 @@ header nav .go:hover{background:var(--blood)}
     <div class="label">Cast</div>
     <h2 class="sec-h">Attached cast</h2>
     <div class="cards">
-      <div><b>Taliyah Simone</b><span>Kracell</span></div>
-      <div><b>Dante Brown</b><span>Tee</span></div>
-      <div><b>Bre-Z</b><span>Sheriff Kearney</span></div>
-      <div><b>Amare “Mel Mel” Frost</b><span>Bobby</span></div>
-      <div><b>Lia Bass</b><span>Simone</span></div>
-      <div><b>Zachary McDevitt</b><span>Marcus</span></div>
+      <div><b>Taliyah Simone</b><span>Kracell</span><p>Heir to the club, weeks from eighteen, and the only one asking questions.</p></div>
+      <div><b>Dante Brown</b><span>Tee</span><p>Kracell’s older half-brother, and the person she trusts most.</p></div>
+      <div><b>Bre-Z</b><span>Sheriff Kearney</span><p>The county sheriff, who would rather not look too closely.</p></div>
+      <div><b>Amare “Mel Mel” Frost</b><span>Bobby</span><p>Kracell’s boyfriend, and the disappearance that starts everything.</p></div>
+      <div><b>Lia Bass</b><span>Simone</span><p>Young club staff, and one of the club’s most devoted.</p></div>
+      <div><b>Zachary McDevitt</b><span>Marcus</span><p>Club regular and gym devotee, loyal to the club’s inner circle.</p></div>
     </div>
     <p class="more">Additional casting to be announced.</p>
   </div>
@@ -516,7 +549,7 @@ footer .inv:hover{color:var(--ink);border-color:var(--blood)}
     <a class="mark" href="#top">BLOOD&nbsp;COURT</a>
     <span>Contact: <a href="mailto:marcsternberg13@gmail.com">marcsternberg13@gmail.com</a></span>
     <a href="investors.html" class="inv">Investor Room</a>
-    <span>© 2026 Son of a Botanist Productions LLC. All rights reserved.</span>
+    <span>© 2026 Son of a Botanist Productions LLC. All rights reserved.<br><small style="color:var(--dim)">Son of a Botanist: named for a father who spent his life naming living things.</small></span>
   </div>
 </footer>
 
