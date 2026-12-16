@@ -272,39 +272,63 @@ header nav .go:hover{background:var(--blood)}
 </style>
 <figure class="brk"><img src="images/tennis_club_through_fence.jpg" alt="Members at play, seen through the club fence" loading="lazy"><span class="ca">Concept art</span><figcaption>Where the right families play.</figcaption></figure>
 
-<!-- ============ STORY + WHY ============ -->
+<!-- ============ STORY ============ -->
 <style>
-.story{padding:clamp(64px,9vw,120px) 0;background:linear-gradient(var(--bg2),var(--bg));border-top:1px solid var(--line)}
-.story .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,88px)}
+.story{padding:clamp(72px,10vw,140px) 0;background:linear-gradient(var(--bg2),var(--bg));border-top:1px solid var(--line)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center}
 @media(max-width:860px){.story .wrap{grid-template-columns:minmax(0,1fr)}}
-.story h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:.04em;margin-bottom:22px}
-.story p{max-width:62ch;font-size:clamp(17px,1.4vw,18.5px)}
-.story p+p{margin-top:18px}
-.why{border-left:2px solid var(--blood);padding-left:clamp(20px,3vw,32px);align-self:start}
-.why .big{font-family:Cinzel,serif;font-weight:700;font-size:clamp(22px,2.4vw,28px);line-height:1.3;margin-bottom:20px;text-wrap:balance}
-.why p{color:var(--dim)}
-.why p+p{margin-top:14px}
-.why .end{color:var(--ink);font-weight:500}
-.sequels{margin-top:34px;font-size:15px;color:var(--dim)}
-.sequels b{color:var(--ink);font-weight:500;font-family:Cinzel,serif}
+.story figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line)}
+.story figure img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:860px){.story figure{aspect-ratio:16/10}}
+.story h2{font-size:clamp(38px,5vw,72px);line-height:1.05;letter-spacing:.02em;margin-bottom:clamp(22px,3vw,36px)}
+.story p{font-size:clamp(18px,1.55vw,22px);line-height:1.65;max-width:34em}
+.story p+p{margin-top:1em}
+.story p.hook{color:var(--ink);font-family:Cinzel,serif;font-weight:700;font-size:clamp(20px,1.9vw,26px);line-height:1.4;margin-top:1.4em}
 </style>
 <section class="story" id="story">
   <div class="wrap">
+    <figure><img src="images/abandoned_racket_tennis_balls_court.jpg" alt="An abandoned racket and tennis balls on the court" loading="lazy" style="object-position:50% 50%"><span class="ca">Concept art</span></figure>
     <div>
       <div class="label">Story</div>
-      <h2>Every family has a tradition.</h2>
+      <h2>Every family has a&nbsp;tradition.</h2>
       <p>In a wealthy Pacific Northwest town, the Sneer Racquet Club is where the right families play, and where Kracell has spent her whole life on court. When her boyfriend Bobby is taken from his bedroom in the night, the sheriff’s office looks the other way and the town is content to let a stranger take the blame.</p>
-      <p>Children like Bobby have gone missing before, and no one in power says their names. As her eighteenth birthday nears, the club, the family jade and the people who love her start to feel like a trap. Something beneath the courts has been fed for a hundred years. And it has been waiting for her.</p>
+      <p>Children like Bobby have gone missing before, and no one in power says their names. As her eighteenth birthday nears, the club, the family jade and the people who love her start to feel like a trap.</p>
+      <p class="hook">Something beneath the courts has been fed for a hundred years. And it has been waiting for&nbsp;her.</p>
     </div>
-    <aside class="why">
-      <figure class="whyimg"><img src="images/jade_bangle_placed_on_wrist.jpg" alt="A jade bangle placed on a wrist" loading="lazy"><span class="ca">Concept art</span></figure>
+  </div>
+</section>
+
+<!-- ============ WHY THIS FILM ============ -->
+<style>
+.whyf{padding:clamp(72px,10vw,140px) 0;border-top:1px solid var(--line);background:radial-gradient(70% 60% at 50% 0%,rgba(179,18,29,.14),transparent 70%),var(--bg)}
+.whyf .lead{text-align:center;max-width:1000px;margin:0 auto clamp(40px,6vw,72px)}
+.whyf .lead h2{font-size:clamp(32px,4.4vw,62px);line-height:1.12;letter-spacing:.01em;text-wrap:balance}
+.whyf .lead h2 em{font-style:normal;color:#ff3b45}
+.whyf .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:center}
+@media(max-width:860px){.whyf .grid{grid-template-columns:minmax(0,1fr)}}
+.whyf figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line)}
+.whyf figure img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:860px){.whyf figure{aspect-ratio:16/10}}
+.whyf p{font-size:clamp(18px,1.55vw,22px);line-height:1.65;color:var(--dim);max-width:34em}
+.whyf p+p{margin-top:1em}
+.whyf p strong{color:var(--ink);font-weight:500}
+.whyf .end{margin-top:clamp(32px,4vw,48px);padding-top:clamp(20px,2.5vw,28px);border-top:2px solid var(--blood);font-family:Cinzel,serif;font-weight:700;color:var(--ink);font-size:clamp(22px,2.3vw,32px);line-height:1.3;text-wrap:balance}
+</style>
+<section class="whyf" id="why">
+  <div class="wrap">
+    <div class="lead">
       <div class="label">Why this film</div>
-      <p class="big">A supernatural horror film about who gets to live forever, and who pays for it.</p>
-      <p>Blood Court uses horror to look at race and class: at the powerful who take from people of color while everyone else looks away, at a sacred tradition stolen and twisted for personal gain, and at the people who could stop it but have stopped trying.</p>
-      <p>At its heart is a Mexica god, stolen centuries ago and put to work keeping a wealthy family young. A sacred rite becomes a beauty treatment. A people’s faith becomes someone else’s inheritance.</p>
-      <p>The film is made with care for the cultures it draws on. Its Indigenous characters are written as full, present-day people, not mystical guides, and a Nahua cultural and language consultant joins the team before the script is locked.</p>
-      <p class="end">Giving up is not innocence. It is how the system survives.</p>
-    </aside>
+      <h2>A supernatural horror film about <em>who gets to live forever</em>, and who pays for&nbsp;it.</h2>
+    </div>
+    <div class="grid">
+      <figure><img src="images/jade_bangle_placed_on_wrist.jpg" alt="A jade bangle placed on a wrist" loading="lazy" style="object-position:60% 50%"><span class="ca">Concept art</span></figure>
+      <div>
+        <p>Blood Court uses horror to look at <strong>race and class</strong>: at the powerful who take from people of color while everyone else looks away, at a sacred tradition stolen and twisted for personal gain, and at the people who could stop it but have stopped trying.</p>
+        <p>At its heart is a Mexica god, stolen centuries ago and put to work keeping a wealthy family young. <strong>A sacred rite becomes a beauty treatment. A people’s faith becomes someone else’s inheritance.</strong></p>
+        <p>The film is made with care for the cultures it draws on. Its Indigenous characters are written as full, present-day people, not mystical guides, and a Nahua cultural and language consultant joins the team before the script is locked.</p>
+        <p class="end">Giving up is not innocence. It is how the system&nbsp;survives.</p>
+      </div>
+    </div>
   </div>
 </section>
 
