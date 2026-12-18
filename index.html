@@ -139,6 +139,7 @@ header nav .go:hover{background:var(--blood)}
 .soundon{position:absolute;left:50%;bottom:clamp(14px,3vw,32px);transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;font:700 16px Manrope,sans-serif;color:#fff;background:rgba(179,18,29,.92);border:1px solid #ff4b55;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.6);animation:pulse2 2.2s ease-in-out infinite}
 .soundon:hover{background:#d0131f}
 .soundon:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:760px){.soundon{left:auto;right:8px;top:8px;bottom:auto;transform:none;min-height:34px;padding:6px 12px;gap:6px;font-size:13px;animation:none;box-shadow:0 4px 14px rgba(0,0,0,.5)}.soundon svg{width:16px;height:16px}}
 @keyframes pulse2{50%{box-shadow:0 8px 30px rgba(0,0,0,.6),0 0 0 8px rgba(179,18,29,.25)}}
 .screen.empty iframe{display:none}
 .caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:clamp(10px,1.4vw,14px) auto 0;width:min(100%,calc((100svh - 130px) * 16 / 9),1600px);font-size:13px;color:var(--dim);padding:0 2px}
