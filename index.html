@@ -192,11 +192,11 @@ header nav .go:hover{background:var(--blood)}
           VIMEO EMBED — paste your teaser's player URL into src below.
           From Vimeo: Share > Embed, copy only the src value, e.g.
           https://player.vimeo.com/video/123456789?h=abc123def4
-          Keep everything from &autoplay onward: it starts the teaser muted on load
-          (browsers block sound until a visitor taps), and the Sound on button unmutes it.
+          Keep everything from ?autoplay onward. The script below tries sound first and falls back
+          to muted autoplay with a Sound on button when the browser blocks sound.
         -->
         <iframe id="vimeo"
-          src="https://player.vimeo.com/video/1252290008?autoplay=1&amp;muted=1&amp;playsinline=1&amp;autopause=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1&amp;color=b3121d"
+          src="https://player.vimeo.com/video/1252290008?autoplay=1&amp;playsinline=1&amp;autopause=0&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1&amp;color=b3121d"
           title="Blood Court | Official Teaser Trailer"
           allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
           allowfullscreen loading="eager"></iframe>
@@ -623,9 +623,9 @@ footer .inv:hover{color:var(--ink);border-color:var(--blood)}
   if (f && /VIDEO_ID/.test(f.getAttribute('src'))) {
     document.getElementById('screen').classList.add('empty');
   } else if (f) {
-    // Muted autoplay is set in the embed URL. Load Vimeo's player API so a tap can turn the sound on.
+    // Try to autoplay WITH sound. If the browser blocks that, fall back to muted autoplay
+    // and show the Sound on button. A tap or click anywhere then turns the sound on.
     const btn = document.getElementById('soundon');
-    btn.hidden = false;
     const sc = document.createElement('script');
     sc.src = 'https://player.vimeo.com/api/player.js';
     sc.onload = () => {
@@ -644,6 +644,20 @@ footer .inv:hover{color:var(--ink);border-color:var(--blood)}
       addEventListener('pointerdown', any, true);
       addEventListener('keydown', any, true);
       player.on('volumechange', d => { if (d.volume > 0 && !done) { done = true; btn.hidden = true; } });
+      const check = () => Promise.all([player.getPaused(), player.getMuted(), player.getVolume()]).then(([paused, muted, vol]) => {
+        if (done) return;
+        if (paused) {
+          // Browser blocked autoplay with sound: start muted instead.
+          player.setMuted(true).then(() => player.play()).catch(() => {});
+          btn.hidden = false;
+        } else if (muted || vol === 0) {
+          btn.hidden = false;
+        } else {
+          done = true; btn.hidden = true;   // playing with sound
+          removeEventListener('pointerdown', any, true); removeEventListener('keydown', any, true);
+        }
+      }).catch(() => { btn.hidden = false; });
+      player.ready().then(() => setTimeout(check, 1500)).catch(() => {});
     };
     document.head.appendChild(sc);
   }
