@@ -190,7 +190,7 @@ header nav .go:hover{background:var(--blood)}
       <div class="screen" id="screen">
         <!-- YOUTUBE EMBED: the teaser plays from YouTube. To swap videos, change the 11-character ID after /embed/ below. -->
         <iframe id="vimeo"
-          src="https://www.youtube.com/embed/Xz55YwZvQxU?autoplay=1&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fbloodcourtfilm.com"
+          src="https://www.youtube.com/embed/Xz55YwZvQxU?autoplay=1&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;cc_load_policy=0&amp;iv_load_policy=3&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fbloodcourtfilm.com"
           title="Blood Court | Official Teaser Trailer"
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen loading="eager"></iframe>
@@ -650,7 +650,8 @@ footer .inv:hover{color:var(--ink);border-color:var(--blood)}
         }
       };
       player = new YT.Player('vimeo', { events: {
-        onReady: () => { try { player.unMute(); player.playVideo(); } catch (e) {} setTimeout(check, 1500); }
+        onReady: () => { try { player.unloadModule('captions'); player.unloadModule('cc'); } catch (e) {} try { player.unMute(); player.playVideo(); } catch (e) {} setTimeout(check, 1500); },
+        onApiChange: () => { try { player.unloadModule('captions'); player.unloadModule('cc'); } catch (e) {} }
       }});
     };
     document.head.appendChild(sc);
